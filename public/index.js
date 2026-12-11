@@ -10,7 +10,7 @@ const BRANCHES = {
   sanMartin: "San Martín 274, Godoy Cruz",
 };
 
-const money = (value) => `${Number(value).toLocaleString("es-AR")}`;
+const money = (value) => `$${Number(value).toLocaleString("es-AR")}`;
 
 function isSanMartinDiscountActive() {
   const now = new Date();
@@ -93,42 +93,42 @@ const lomos = [
     id: "lomo-alcorta",
     name: "Lomo Alcorta",
     description: "Pan, carne, tomate, lechuga y mayo Alcorta. Incluye papas.",
-    image: "productos/lomo-alcorta.webp",
+    image: "productos/lomo-alcorta-v3.webp",
     variants: [{ label: "Unidad", price: 14000 }],
   },
   {
     id: "lomo-completo",
     name: "Lomo Completo",
     description: "Pan, carne, lechuga, tomate, huevo, jamón, queso y mayo Alcorta. Incluye papas.",
-    image: "productos/lomo-completo.webp",
+    image: "productos/lomo-completo-v3.webp",
     variants: [{ label: "Unidad", price: 16000 }],
   },
   {
     id: "lomo-alcorta-xl",
     name: "Lomo Alcorta XL",
     description: "Pan, carne XL, tomate, lechuga y mayo Alcorta. Incluye papas.",
-    image: "productos/lomo-alcorta-xl.webp",
+    image: "productos/lomo-alcorta-v3.webp",
     variants: [{ label: "Unidad", price: 17000 }],
   },
   {
     id: "lomo-completo-xl",
     name: "Lomo Completo XL",
     description: "Pan, carne XL, lechuga, tomate, huevo, jamón, queso y mayo Alcorta. Incluye papas.",
-    image: "productos/completo xl.webp",
+    image: "productos/lomo-completo-v3.webp",
     variants: [{ label: "Unidad", price: 19000 }],
   },
   {
     id: "lomo-americano",
     name: "Lomo Americano",
     description: "Pan, carne, cheddar, cebolla caramelizada, panceta y salsa Chick Fill A. Incluye papas.",
-    image: "productos/lomo-americano.webp",
+    image: "productos/lomo-americano-v3.webp",
     variants: [{ label: "Unidad", price: 17000 }],
   },
   {
     id: "lomo-criollo",
     name: "Lomo Criollo",
     description: "Pan, carne, provoleta, salteado de morrones, mayo de ajo y salsa criolla. Incluye papas.",
-    image: "productos/lomo-criollo.webp",
+    image: "productos/lomo-criollo-v3.webp",
     variants: [{ label: "Unidad", price: 17000 }],
   },
   {
@@ -146,7 +146,7 @@ const promos = [
     eyebrow: "LOMOS",
     name: "2 Lomos Alcorta",
     description: "Dos Lomos Alcorta + papas fritas.",
-    image: "productos/promo-lomos-alcorta.webp",
+    image: "productos/promo-lomos-alcorta-v3.webp",
     variants: [{ label: "Promo", price: 26000 }],
   },
   {
@@ -154,7 +154,7 @@ const promos = [
     eyebrow: "LOMOS · CLÁSICOS",
     name: "2 Lomos Clásicos",
     description: "Dos lomos clásicos a elección + papas fritas.",
-    image: "productos/promocion clasicos.webp",
+    image: "productos/promo-lomos-clasicos-v3.webp",
     variants: [{ label: "Promo", price: 28000 }],
     choice: { title: "Elegí los 2 lomos clásicos", options: ["Lomo Alcorta", "Lomo Completo"] },
   },
@@ -163,7 +163,7 @@ const promos = [
     eyebrow: "LOMOS · ESPECIALES",
     name: "2 Lomos Especiales",
     description: "Dos lomos especiales a elección + papas fritas.",
-    image: "productos/especiales-lomos.webp",
+    image: "productos/promo-lomos-especiales-v3.webp",
     variants: [{ label: "Promo", price: 31000 }],
     choice: { title: "Elegí los 2 lomos especiales", options: ["Lomo Americano", "Lomo Criollo"] },
   },
@@ -172,7 +172,7 @@ const promos = [
     eyebrow: "LOMOS · XL",
     name: "2 Lomos XL",
     description: "Dos lomos XL a elección + papas fritas.",
-    image: "productos/PROMOCION XL.webp",
+    image: "productos/promo-lomos-clasicos-v3.webp",
     variants: [{ label: "Promo", price: 36000 }],
     choice: { title: "Elegí los 2 lomos XL", options: ["Lomo Alcorta XL", "Lomo Completo XL"] },
   },
@@ -335,7 +335,6 @@ let promoSelections = [];
 
 const specialPromosGrid = document.querySelector("#specialPromosGrid");
 const specialPromosSection = document.querySelector("#promociones-especiales");
-const heroPromosButton = document.querySelector('.hero-cta[href="#promociones-especiales"]');
 const lomosPromosGrid = document.querySelector("#lomosPromosGrid");
 const burgersPromosGrid = document.querySelector("#burgersPromosGrid");
 const fullMenu = document.querySelector("#fullMenu");
@@ -358,18 +357,6 @@ function getProductImage(product, variantIndex = 0) {
   return (variant && product?.variantImages?.[variant.label]) || product?.image || "";
 }
 
-const promoVisualMap = {
-  "promo-burger-triple": ["productos/promo-burgers-triples.webp"],
-  "promo-burger-simple": ["productos/promo-burgers-simples.webp"],
-  "promo-lomos-especiales": ["productos/especiales-lomos.webp"],
-  "promo-lomos-clasicos": ["productos/promocion clasicos.webp"],
-  "promo-lomos-xl": ["productos/PROMOCION XL.webp"],
-};
-
-function buildPromoTitle(name) {
-  return name.replace(/\b(2)\b/g, "2").replace(/\bBurgers\b/i, "Burgers");
-}
-
 function buildPromoHighlight(product) {
   if (product.id === "special-chesse-simple") return "$17.000";
   if (product.id === "special-dobles-por-triples") return "$24.000";
@@ -377,10 +364,6 @@ function buildPromoHighlight(product) {
   if (product.id === "promo-burger-simple") return "Simples";
   if (product.id.includes("lomos")) return "Con papas";
   return product.eyebrow || "Promo";
-}
-
-function getPromoImages(product) {
-  return (promoVisualMap[product.id] || [product.image]).filter(Boolean).slice(0, 2);
 }
 
 const weekdayPromoModal = document.querySelector("#weekdayPromoModal");
@@ -492,10 +475,6 @@ function renderMenu() {
     specialPromosGrid.innerHTML = weekdaySpecialPromosActive
       ? specialPromos.map(renderFeaturedPromoCard).join("")
       : "";
-  }
-
-  if (heroPromosButton) {
-    heroPromosButton.href = weekdaySpecialPromosActive ? "#promociones-especiales" : "#promos";
   }
 
   lomosPromosGrid.innerHTML = lomoPromos.map(renderPromoCard).join("");
@@ -702,14 +681,8 @@ function openBranchWhatsApp(branchId) {
     ? " - Promo 10% OFF válida del 3 al 5 de noviembre"
     : "";
   const message = `Hola! Quiero hacer un pedido a ALCORTA - ${BRANCHES[branchId]}${promoText}`;
+  window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
   closeBranchOrderModal();
-  window.setTimeout(() => {
-    window.open(
-      `https://wa.me/${phone}?text=${encodeURIComponent(message)}`,
-      "_blank",
-      "noopener,noreferrer",
-    );
-  }, 120);
 }
 
 function syncCheckoutOptions() {

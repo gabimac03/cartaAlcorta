@@ -3072,7 +3072,7 @@ body {
   color:#111;
   font-size:1.35rem;
 }
-.visual-lomos { background-image:url("productos/lomo-completo.webp"); }
+.visual-lomos { background-image:url("productos/lomo-alcorta-v3.webp"); }
 .visual-burgers { background-image:url("productos/AMERICAN.webp"); }
 .visual-promos { background-image:url("productos/promo-burgers-triples.webp"); }
 .visual-bebidas { background-image:url("imagenes/coca-15.jpg"); }
@@ -4093,3 +4093,15 @@ button, a, input, textarea, select { touch-action: manipulation; }
     line-height: 1.28 !important;
   }
 }
+
+/* =========================================================
+   FIX 2026-12 · atributo hidden + fotos de accesos a la carta
+   ========================================================= */
+[hidden] { display: none !important; }
+
+.visual-shortcut { background-size: cover !important; background-position: center !important; }
+.visual-lomos { background-image: url("productos/lomo-alcorta-v3.webp") !important; }
+.visual-burgers { background-image: url("productos/AMERICAN.webp") !important; }
+.visual-promos { background-image: url("productos/promo-burgers-triples.webp") !important; }
+.visual-bebidas { background-image: url("imagenes/coca-15.jpg") !important; }
+.visual-extras { background-image: url("imagenes/papasAmericanas.webp") !important; }
